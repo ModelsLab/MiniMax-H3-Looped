@@ -1,0 +1,12 @@
+torch>=2.5.0
+diffusers>=0.40.0
+transformers>=4.51.0
+accelerate>=1.0.0
+safetensors>=0.4.5
+huggingface-hub>=0.28.0
+Pillow>=10.0.0
+numpy>=1.26.0
+soundfile>=0.12.1
+einops>=0.8.0
+# Install LakonLab for MiniMax-H3 pi-H3 1.5 modular pipeline & optional SM100 Sol-Attn:
+# pip install git+https://github.com/Lakonik/LakonLab.git

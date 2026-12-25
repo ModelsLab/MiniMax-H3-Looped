@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "looped-h3"
+version = "0.1.0"
+description = "Looped-H3 (LoopFit-H3): Recurrent-depth inference & lightweight adapter for MiniMax-H3 synchronized audio+video generation"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+    {name = "ModelsLab", email = "research@modelslab.com"},
+]
+keywords = ["minimax-h3", "looped-transformer", "recurrent-depth", "video-generation", "audio-video", "diffusion", "dit"]
+dependencies = [
+    "torch>=2.5.0",
+    "diffusers>=0.40.0",
+    "transformers>=4.51.0",
+    "accelerate>=1.0.0",
+    "safetensors>=0.4.5",
+    "huggingface-hub>=0.28.0",
+    "Pillow>=10.0.0",
+    "numpy>=1.26.0",
+    "soundfile>=0.12.1",
+    "einops>=0.8.0",
+]
+
+[project.urls]
+Homepage = "https://modelslab.com"
+MStudio = "https://mstudio.ai"
+Repository = "https://github.com/ModelsLab/MiniMax-H3-Looped"
+Weights = "https://huggingface.co/ModelsLab/MiniMax-H3-Looped"
+
+[project.scripts]
+looped-h3 = "looped_h3.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["looped_h3*"]

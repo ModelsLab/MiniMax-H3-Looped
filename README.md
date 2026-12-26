@@ -16,6 +16,8 @@
   Eliminates the constant `<300 Hz` background rumble/noise floor of 4-step distilled `pi-H3` (`-29 to -35 dB` → **`-48 to -60 dB`**, **matching or beating the 28-step Teacher at `3.2×` speed**!) by freezing clean finished video (`v_sigma=0`), rewinding only audio to Step 1 (`a_sigma=0.692`), caching frozen Video+Text `(K_vt, V_vt)` once, and running 11 zero-copy audio-only steps (`~414` tokens) in **`~4.3s`** total overhead.
 - **Speech & Hallucination Breakthrough:** Ties 28-step Teacher on combined Whisper `small.en` speech accuracy (**`85.7%`**, **`100%` on public showcase**, and cuts silent-clip hallucinated words by **`6.3×` vs 28-step Teacher** and **`84%` vs `pi-H3 1.5`**!).
 - **Auto Early-Blend Frame-0 Lock (`lock_first_frame=True`):** Pins `@still` on steps `0–2` and denoises frame 0 from $\sigma=0.22$ on step 3 — achieving **`0.85–0.96` F0 SSIM** and **`47×` less camera push-in drift** without freezing motion (`0.92×` Teacher optical flow).
+- **Zero-Blur Temporal Micro-Grain Stabilizer (`grain_stabilize=True` default, `~0.11s` GPU):** Removes frame-to-frame 1–2px "boiling grain" synthesized by `AutoencoderKLMiniMaxH3`'s GAN-trained ViT decoder (**`-41%` static boil, `-48%` alternating flicker**) while keeping **`96–98%`** micro-detail sharpness (`51.4–53.5 dB` PSNR) and zero motion ghosting.
+- **Blackwell SM100 Production Stack (`16.0s` 5s 1080p / `59.4s` 12s 1080p on `1×B200`):** Pairs with Blackwell SM100 `tcgen05` Native MXFP8 FlashAttention-4 (`1,751 TFLOPS`, `54.2 dB` PSNR), 1×32 MXFP8 linear quantization, Regional AOTInductor, and Direct `1.41×` `H3-Causal-Upsampler`.
 
 ---
 

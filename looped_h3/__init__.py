@@ -3,6 +3,7 @@
 from .adapter import LoopedH3Adapter, LoopedH3V2Adapter
 from .attention import AttentionController
 from .pipeline import LoopedH3Output, LoopedH3Pipeline
+from .postprocess import temporal_hf_grain_stabilize_chunked
 
 __all__ = [
     "AttentionController",
@@ -10,4 +11,5 @@ __all__ = [
     "LoopedH3V2Adapter",
     "LoopedH3Output",
     "LoopedH3Pipeline",
+    "temporal_hf_grain_stabilize_chunked",
 ]

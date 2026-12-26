@@ -465,6 +465,8 @@ class LoopedH3Pipeline:
         guidance_scale: float = 0.0,
         audio_guidance_scale: float = 0.0,
         disable_looped_adapter: bool = False,
+        grain_stabilize: bool = True,
+        grain_strength: float = 0.85,
     ) -> LoopedH3Output:
         """Generate synchronized 24 fps video + studio-clean 32 kHz stereo audio with Looped-H3 v2.1 Hero."""
         from diffusers.modular_pipelines.minimax_h3 import MiniMaxH3ImageReference
@@ -739,8 +741,13 @@ class LoopedH3Pipeline:
 
         sr_raw = out.get("sampling_rate")
         sr = int(sr_raw[0] if isinstance(sr_raw, (list, tuple)) else (sr_raw or 32000))
+        vids = out["videos"]
+        if grain_stabilize and isinstance(vids, torch.Tensor) and vids.ndim == 5:
+            from .postprocess import temporal_hf_grain_stabilize_chunked
+
+            vids = temporal_hf_grain_stabilize_chunked(vids, strength=float(grain_strength))
         return LoopedH3Output(
-            frames_u8=frames_to_u8(out["videos"][0]),
+            frames_u8=frames_to_u8(vids[0]),
             audio_f32=_audio_to_stereo_f32(out.get("audio")),
             sampling_rate=sr,
             gen_seconds=round(dt, 3),

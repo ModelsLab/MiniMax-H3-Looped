@@ -30,6 +30,8 @@ def main() -> None:
     ap.add_argument("--audio-tail", type=str, default="s1_12step_kv", choices=["s1_12step_kv", "none"])
     ap.add_argument("--audio-tail-steps", type=int, default=12)
     ap.add_argument("--attn-schedule", type=str, default="dense_early", choices=["dense_early", "dense", "sol"])
+    ap.add_argument("--no-grain-stabilize", action="store_true", help="Disable zero-blur temporal HF micro-grain stabilizer")
+    ap.add_argument("--grain-strength", type=float, default=0.85, help="Temporal HF grain stabilizer strength [0..1] (default: 0.85)")
     ap.add_argument("--baseline", action="store_true", help="Disable Looped-H3 v2.1 (run baseline 4-step pi-H3 1.5)")
     args = ap.parse_args()
 
@@ -53,6 +55,8 @@ def main() -> None:
         audio_tail_steps=args.audio_tail_steps,
         attn_schedule=args.attn_schedule,
         disable_looped_adapter=args.baseline,
+        grain_stabilize=(not args.no_grain_stabilize),
+        grain_strength=args.grain_strength,
     )
     out_p = res.save_mp4(args.out)
     print(
